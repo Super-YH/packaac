@@ -1,0 +1,33 @@
+/*
+   SBR bit writing
+ */
+#ifndef __BIT_SBR_H
+#define __BIT_SBR_H
+
+
+struct SBR_HEADER_DATA;
+struct SBR_BITSTREAM_DATA;
+struct SBR_ENV_DATA;
+struct COMMON_DATA;
+Word32 WriteEnvSingleChannelElement(struct SBR_HEADER_DATA    *sbrHeaderData,
+                                    struct SBR_BITSTREAM_DATA *sbrBitstreamData,
+                                    struct SBR_ENV_DATA       *sbrEnvData,
+                                    struct COMMON_DATA        *cmonData);
+                                
+
+Word32 WriteEnvChannelPairElement(struct SBR_HEADER_DATA    *sbrHeaderData,
+                                  struct SBR_BITSTREAM_DATA *sbrBitstreamData,
+                                  struct SBR_ENV_DATA       *sbrEnvDataLeft,
+                                  struct SBR_ENV_DATA       *sbrEnvDataRight,
+                                  struct COMMON_DATA        *cmonData);
+                               
+
+
+Word32 CountSbrChannelPairElement (struct SBR_HEADER_DATA     *sbrHeaderData,
+                                   struct SBR_BITSTREAM_DATA  *sbrBitstreamData,
+                                   struct SBR_ENV_DATA        *sbrEnvDataLeft,
+                                   struct SBR_ENV_DATA        *sbrEnvDataRight,
+                                   struct COMMON_DATA         *cmonData);
+                                
+#endif
+
